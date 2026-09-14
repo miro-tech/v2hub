@@ -1,0 +1,33 @@
+
+name: Update V2Hub Configs
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    # Каждые 30 минут
+    - cron: "0 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Get configs and update Gist
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+        run: |
+          python v2hub.py
+          
